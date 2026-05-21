@@ -12,7 +12,9 @@ year='2024'
 # Remove non-country groups
 exclude = ['WLD','IDA','IBD','INX']
 
-population = df[['Country Name','Country Code',year]].dropna()
+population = df[
+    (df['Country Code'].str.len() == 3)
+][['Country Name', 'Country Code', year]].dropna()
 
 population = population[
     ~population['Country Code'].str.contains('|'.join(exclude), na=False)
@@ -35,5 +37,5 @@ sns.barplot(
 plt.title("Top 10 Countries by Population (2024)")
 plt.xlabel("Population")
 plt.ylabel("Country")
-
+plt.savefig("population_chart.png")
 plt.show()
