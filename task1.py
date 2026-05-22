@@ -11,16 +11,21 @@ df = pd.read_csv(
 # Select year
 year = '2024'
 
-# Remove regions/income groups and keep real countries only
+# Keep only valid country codes
 population = df[
-    ~df['Country Name'].str.contains(
-        'income|IDA|IBRD|World|states|dividend|countries|Pacific|Europe|Asia|Africa',
+    df['Country Code'].str.match(r'^[A-Z]{3}$', na=False)
+][['Country Name', 'Country Code', year]].dropna()
+
+# Remove regions and groups
+population = population[
+    ~population['Country Name'].str.contains(
+        'OECD|Euro|North America|Latin America|Caribbean|situations|income|IDA|IBRD|World|states|dividend|countries|Pacific|Europe|Asia|Africa',
         case=False,
         na=False
     )
-][['Country Name', year]].dropna()
+]
 
-# Get top 10 countries by population
+# Get top 10 countries
 top10 = population.sort_values(
     by=year,
     ascending=False
